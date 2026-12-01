@@ -1,18 +1,18 @@
-# renovate-config
+# renovate
 
-Shared [Renovate](https://docs.renovatebot.com) presets for my repositories. Renovate finds this repository by its name when it onboards a new one and suggests extending it.
+Shared [Renovate](https://docs.renovatebot.com) presets for my repositories. A repository uses them by extending this one in its own `renovate.json`. (The repository was called `renovate-config` until December 2026, the name Renovate looks for by default, so new repositories' onboarding PRs won't suggest it: add the `extends` line yourself.)
 
 ```json
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>vmenon04/renovate-config"]
+  "extends": ["github>vmenon04/renovate"]
 }
 ```
 
 A repository whose CI tests every change may also opt into automatic merging:
 
 ```json
-  "extends": ["github>vmenon04/renovate-config", "github>vmenon04/renovate-config:automerge"]
+  "extends": ["github>vmenon04/renovate", "github>vmenon04/renovate:automerge"]
 ```
 
 Exceptions that belong to one repository (a database whose major must never move by itself, say) go in that repository's `renovate.json`.
